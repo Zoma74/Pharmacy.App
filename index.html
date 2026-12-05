@@ -103,25 +103,7 @@
         <div class="flex items-center gap-3.5">
           <div class="w-20 h-20 rounded-2xl bg-white p-1.5 shadow-lg border-2 border-sky-200/80 shrink-0 flex items-center justify-center">
             <!-- Custom High-Res Vector SVG Matching Pharmacy Logo -->
-            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="100" cy="92" r="78" fill="#ffffff"/>
-              <path d="M36 92 A64 64 0 0 1 164 92" fill="none" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/>
-              <path d="M162 104 A64 64 0 0 1 38 104" fill="none" stroke="#0284C7" stroke-width="5" stroke-linecap="round"/>
-              <!-- Green Leaves -->
-              <path d="M74 88 C58 64, 64 36, 80 26 C88 48, 86 70, 78 88 Z" fill="#16A34A"/>
-              <path d="M92 88 C88 56, 104 32, 120 26 C120 52, 110 72, 98 88 Z" fill="#22C55E"/>
-              <!-- Pestle -->
-              <path d="M124 86 L152 40 C156 33, 166 38, 161 46 L136 88 Z" fill="#003B95"/>
-              <circle cx="158" cy="40" r="8" fill="#003B95"/>
-              <!-- Mortar Bowl -->
-              <path d="M48 88 H152 C152 126, 128 144, 100 144 C72 144, 48 126, 48 88 Z" fill="#003B95"/>
-              <path d="M126 96 H140 C138 114, 128 126, 114 132 C122 122, 126 110, 126 96 Z" fill="#ffffff" opacity="0.9"/>
-              <!-- Text Banner -->
-              <rect x="14" y="144" width="172" height="24" rx="5" fill="#ffffff"/>
-              <text x="100" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="18.5" fill="#003B95" letter-spacing="0.3">ISLAM Ali BADIR</text>
-              <rect x="20" y="169" width="160" height="19" rx="6" fill="#16A34A"/>
-              <text x="100" y="182.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="11.5" fill="#ffffff" letter-spacing="4.5">PHARMACY</text>
-            </svg>
+            <img src="logo.png" alt="شعار صيدلية د/ إسلام بدير" class="w-full h-full object-contain rounded-xl" />
           </div>
 
           <div>
@@ -799,7 +781,7 @@
           <rect x="66" y="388" width="380" height="54" rx="14" fill="#16A34A"/>
           <text x="256" y="423" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="28" fill="#ffffff">ISLAM BADIR PHARMACY</text>
         </svg>`;
-      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+      const iconUrl = './logo.png'
 
       // Apple Touch Icon & Favicon
       const linkIcon = document.createElement('link');
