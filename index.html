@@ -326,3 +326,556 @@
           </div>
 
           <button type="button" onclick="addItem()"
+                  class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-primary to-brand-sky hover:from-brand-dark hover:to-brand-primary text-white font-extrabold text-base shadow-md shadow-sky-900/15 flex items-center justify-center gap-2 active:scale-[0.99] transition">
+            <span class="text-xl leading-none">+</span>
+            <span>إضافة الصنف إلى قائمة طلبك</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Card 2: Order Basket / Added Items List (Always Visible & Immediate Feedback) -->
+      <section id="orderBasketCard" class="bg-white rounded-3xl shadow-sm border-2 border-sky-100 p-5 transition-all">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-brand-green flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <span>الأصناف المطلوبة</span>
+                <span id="itemsCountBadge" class="bg-brand-primary text-white text-xs font-black px-2.5 py-0.5 rounded-full">0</span>
+              </h2>
+              <p class="text-[11px] text-slate-500">يتم تأكيد السعر والتوافر مع الصيدلي عبر واتساب</p>
+            </div>
+          </div>
+
+          <button type="button" id="clearAllBtn" onclick="clearAllItems()" class="hidden text-xs font-bold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-xl transition">
+            مسح الكل
+          </button>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyBasketState" class="text-center py-6 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-200">
+          <p class="text-sm font-bold text-slate-500">لم تقم بإضافة أي أصناف بعد</p>
+          <p class="text-xs text-slate-400 mt-1">اكتب اسم الدواء أو المستلزم بالأعلى واضغط "إضافة الصنف"</p>
+        </div>
+
+        <!-- Added Items Container -->
+        <div id="itemsListContainer" class="space-y-2.5 hidden"></div>
+      </section>
+
+      <!-- Card 3: Delivery, Payment & Customer Info (Medical Shield Icon) -->
+      <section class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-2xl bg-sky-50 text-brand-primary flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">بيانات الاستلام والدفع</h2>
+            <p class="text-xs text-slate-500">أكمل بياناتك لإرسال الطلب فوراً لصيدلي النوبتجية</p>
+          </div>
+        </div>
+
+        <!-- Delivery Toggle -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-4">
+          <button type="button" id="deliveryBtn" onclick="setDeliveryMethod('delivery')"
+                  class="py-2.5 px-3 rounded-xl bg-white text-brand-primary font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+            <span>🛵</span>
+            <span>توصيل للمنزل</span>
+          </button>
+          <button type="button" id="pickupBtn" onclick="setDeliveryMethod('pickup')"
+                  class="py-2.5 px-3 rounded-xl text-slate-600 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+            <span>🏥</span>
+            <span>استلام من الصيدلية</span>
+          </button>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">الاسم الكريم *</label>
+            <input type="text" id="customerName" placeholder="اكتب اسمك هنا..."
+                   class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-primary focus:bg-white focus:outline-none text-sm font-bold" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">رقم الهاتف للتواصل *</label>
+            <input type="tel" id="customerPhone" placeholder="01xxxxxxxxx" dir="ltr"
+                   class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-primary focus:bg-white focus:outline-none text-sm font-bold text-right" />
+          </div>
+
+          <div id="addressWrapper">
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">العنوان بالتفصيل *</label>
+            <input type="text" id="customerAddress" placeholder="اكتب المنطقة أو القرية، الشارع، وأقرب علامة مميزة..."
+                   class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-primary focus:bg-white focus:outline-none text-sm font-bold" />
+          </div>
+
+          <!-- Payment Method Selection -->
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">طريقة الدفع المفضلة</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectPayment(this, 'الدفع عند الاستلام')"
+                      class="pay-btn active py-2.5 px-2 rounded-xl border-2 border-brand-primary bg-sky-50 text-brand-primary font-extrabold text-xs text-center transition">
+                💵 عند الاستلام
+              </button>
+              <button type="button" onclick="selectPayment(this, 'إنستاباي (InstaPay)')"
+                      class="pay-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-bold text-xs text-center transition">
+                ⚡ إنستاباي
+              </button>
+              <button type="button" onclick="selectPayment(this, 'فودافون كاش')"
+                      class="pay-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-bold text-xs text-center transition">
+                📱 فودافون كاش
+              </button>
+            </div>
+
+            <!-- Direct Electronic Payment Links Box -->
+            <div id="ePaymentLinks" class="hidden mt-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="text-[11px] font-bold text-slate-600">يمكنك التحويل مباشرة بعد تأكيد السعر مع الصيدلي وإرسال صورة الإيصال على الواتساب:</p>
+              <div class="grid grid-cols-2 gap-2">
+                <a href="https://ipn.eg/S/zoma744/instapay/1SmCJ1" target="_blank" rel="noopener"
+                   class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs transition">
+                  <span>رابط InstaPay</span>
+                </a>
+                <a href="https://vf.eg/vfcash?id=mt&qrId=OiO44p" target="_blank" rel="noopener"
+                   class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition">
+                  <span>رابط Vodafone Cash</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">ملاحظات إضافية أو إرفاق روشتة (اختياري)</label>
+            <input type="text" id="customerNotes" placeholder="مثال: سأرسل صورة الروشتة في المحادثة، أو لا مانع من البديل..."
+                   class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-primary focus:bg-white focus:outline-none text-sm font-bold" />
+          </div>
+        </div>
+
+        <!-- Submit to WhatsApp Button -->
+        <div class="mt-5 space-y-2.5">
+          <button type="button" onclick="sendOrderToWhatsApp()"
+                  class="w-full py-4 rounded-2xl bg-brand-green hover:bg-green-600 text-white font-black text-base shadow-lg shadow-green-900/15 flex items-center justify-center gap-2.5 active:scale-[0.99] transition">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>إرسال الطلب عبر واتساب الصيدلية</span>
+          </button>
+
+          <button type="button" onclick="copyOrderText()"
+                  class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <span>📋</span>
+            <span id="copyBtnLabel">نسخ نص الطلب</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Official Pharmacy Footer -->
+    <footer class="mt-8 px-4 text-center">
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm">
+        <p class="font-black text-sm text-brand-primary">صيدلية د/ إسلام بدير</p>
+        <p class="text-xs font-bold text-slate-600 mt-1">إدارة: د/ محمد حازم القصبي و د/ أحمد إيهاب القصبي</p>
+        <p class="text-[11px] text-slate-500 mt-1">شربين - شارع الثانوية بنات - بجوار مقلة هجرس</p>
+
+        <!-- Social & Direct Links -->
+        <div class="flex items-center justify-center gap-2.5 mt-4 flex-wrap">
+          <a href="https://www.facebook.com/share/1Ghp3WgPwN/" target="_blank" rel="noopener"
+             class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold text-xs transition">
+            فيسبوك
+          </a>
+          <a href="https://www.instagram.com/islambdiarpharmacy?igsi=YjBnZTAxYWtocnI=" target="_blank" rel="noopener"
+             class="px-3 py-1.5 rounded-xl bg-pink-50 text-pink-700 hover:bg-pink-100 font-bold text-xs transition">
+            إنستغرام
+          </a>
+          <a href="https://www.tiktok.com/@islam.beder.pharm?_r=1&_t=ZS-9AfdK82wHjO" target="_blank" rel="noopener"
+             class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 font-bold text-xs transition">
+            تيك توك
+          </a>
+          <a href="https://maps.app.goo.gl/gbkVy2sDsATi4ujC6" target="_blank" rel="noopener"
+             class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold text-xs transition">
+            لوكيشن الصيدلية
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastMsg" class="fixed top-4 inset-x-4 max-w-sm mx-auto z-50 hidden bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl text-center"></div>
+
+  <script>
+    // Pharmacy Constants
+    const PHARMACY_PHONE_INTL = '201006033627';
+
+    // App State
+    let selectedCategory = 'أدوية وعلاجات';
+    let currentQty = 1;
+    let deliveryMethod = 'delivery';
+    let paymentMethod = 'الدفع عند الاستلام';
+    let orderItems = [];
+
+    // Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Select Category
+    function selectCategory(btn, categoryName) {
+      selectedCategory = categoryName;
+      document.querySelectorAll('.cat-btn').forEach(el => {
+        el.classList.remove('active', 'border-2', 'border-brand-primary', 'bg-sky-50/70', 'text-brand-primary');
+        el.classList.add('border', 'border-slate-200', 'bg-slate-50/60', 'text-slate-600');
+      });
+      btn.classList.remove('border', 'border-slate-200', 'bg-slate-50/60', 'text-slate-600');
+      btn.classList.add('active', 'border-2', 'border-brand-primary', 'bg-sky-50/70', 'text-brand-primary');
+
+      const input = document.getElementById('itemNameInput');
+      if (categoryName === 'تجهيز روشتة') {
+        input.placeholder = 'اكتب ملاحظة الروشتة (مثال: روشتة باطنة / أطفال)...';
+      } else if (categoryName === 'علاج شهري') {
+        input.placeholder = 'اكتب أسماء أدوية العلاج الشهري...';
+      } else {
+        input.placeholder = 'اكتب اسم الصنف بالعربي أو الإنجليزي...';
+      }
+      input.focus();
+    }
+
+    // Quantity Controls
+    function changeQty(delta) {
+      currentQty = Math.max(1, currentQty + delta);
+      document.getElementById('qtyDisplay').textContent = currentQty;
+    }
+
+    // Add Item to Order List
+    function addItem() {
+      const nameInput = document.getElementById('itemNameInput');
+      const unitInput = document.getElementById('itemUnitInput');
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        showToast('⚠️ من فضلك اكتب اسم الدواء أو المستلزم أولاً');
+        nameInput.focus();
+        return;
+      }
+
+      orderItems.push({
+        id: Date.now(),
+        name: name,
+        category: selectedCategory,
+        unit: unitInput.value,
+        qty: currentQty
+      });
+
+      // Reset inputs
+      nameInput.value = '';
+      currentQty = 1;
+      document.getElementById('qtyDisplay').textContent = '1';
+
+      renderItems(true);
+      showToast('✅ تمت إضافة الصنف إلى قائمة طلبك');
+    }
+
+    // Update Item Quantity in List
+    function updateItemQty(id, delta) {
+      const idx = orderItems.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      if (orderItems[idx].qty + delta <= 0) {
+        orderItems.splice(idx, 1);
+      } else {
+        orderItems[idx].qty += delta;
+      }
+      renderItems(false);
+    }
+
+    // Remove Item
+    function removeItem(id) {
+      orderItems = orderItems.filter(item => item.id !== id);
+      renderItems(false);
+    }
+
+    // Clear All
+    function clearAllItems() {
+      orderItems = [];
+      renderItems(false);
+    }
+
+    // Render Added Items List
+    function renderItems(animateNewest) {
+      const container = document.getElementById('itemsListContainer');
+      const emptyState = document.getElementById('emptyBasketState');
+      const countBadge = document.getElementById('itemsCountBadge');
+      const clearBtn = document.getElementById('clearAllBtn');
+      const basketCard = document.getElementById('orderBasketCard');
+
+      countBadge.textContent = orderItems.length;
+
+      if (orderItems.length === 0) {
+        emptyState.classList.remove('hidden');
+        container.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        basketCard.classList.remove('border-brand-green');
+        basketCard.classList.add('border-sky-100');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      container.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+      basketCard.classList.remove('border-sky-100');
+      basketCard.classList.add('border-brand-green');
+
+      container.innerHTML = orderItems.map((item, index) => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200/90 ${animateNewest && index === orderItems.length - 1 ? 'item-added-anim' : ''}">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-black text-sm text-slate-900 break-words">${escapeHtml(item.name)}</span>
+            </div>
+            <div class="flex items-center gap-2 mt-1 text-[11px] font-bold text-slate-500">
+              <span class="bg-sky-100 text-brand-primary px-2 py-0.5 rounded-md">${escapeHtml(item.category)}</span>
+              <span>• ${escapeHtml(item.unit)}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="updateItemQty(${item.id}, 1)"
+                    class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-brand-primary font-black text-sm flex items-center justify-center">+</button>
+            <span class="w-6 text-center font-black text-sm text-slate-800">${item.qty}</span>
+            <button type="button" onclick="updateItemQty(${item.id}, -1)"
+                    class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 font-black text-sm flex items-center justify-center">-</button>
+            <button type="button" onclick="removeItem(${item.id})" title="حذف"
+                    class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 font-bold text-xs flex items-center justify-center mr-1">
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Delivery Method Toggle
+    function setDeliveryMethod(method) {
+      deliveryMethod = method;
+      const delBtn = document.getElementById('deliveryBtn');
+      const pickBtn = document.getElementById('pickupBtn');
+      const addrWrap = document.getElementById('addressWrapper');
+
+      if (method === 'delivery') {
+        delBtn.className = 'py-2.5 px-3 rounded-xl bg-white text-brand-primary font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5';
+        pickBtn.className = 'py-2.5 px-3 rounded-xl text-slate-600 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5';
+        addrWrap.classList.remove('hidden');
+      } else {
+        pickBtn.className = 'py-2.5 px-3 rounded-xl bg-white text-brand-primary font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5';
+        delBtn.className = 'py-2.5 px-3 rounded-xl text-slate-600 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5';
+        addrWrap.classList.add('hidden');
+      }
+    }
+
+    // Payment Method Selection
+    function selectPayment(btn, method) {
+      paymentMethod = method;
+      document.querySelectorAll('.pay-btn').forEach(el => {
+        el.classList.remove('active', 'border-2', 'border-brand-primary', 'bg-sky-50', 'text-brand-primary', 'font-extrabold');
+        el.classList.add('border', 'border-slate-200', 'bg-slate-50', 'text-slate-700', 'font-bold');
+      });
+      btn.classList.remove('border', 'border-slate-200', 'bg-slate-50', 'text-slate-700', 'font-bold');
+      btn.classList.add('active', 'border-2', 'border-brand-primary', 'bg-sky-50', 'text-brand-primary', 'font-extrabold');
+
+      const ePayBox = document.getElementById('ePaymentLinks');
+      if (method !== 'الدفع عند الاستلام') {
+        ePayBox.classList.remove('hidden');
+      } else {
+        ePayBox.classList.add('hidden');
+      }
+    }
+
+    // Build Formatted WhatsApp Message
+    function buildOrderMessage() {
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
+      const notes = document.getElementById('customerNotes').value.trim();
+
+      let lines = [];
+      lines.push('*طلب جديد - صيدلية د/ إسلام بدير* 🏥');
+      lines.push('------------------------');
+      lines.push('*الأصناف المطلوبة:*');
+
+      orderItems.forEach((item, i) => {
+        lines.push(`${i + 1}. *${item.name}* (${item.unit} × ${item.qty}) - [${item.category}]`);
+      });
+
+      lines.push('------------------------');
+      lines.push(`*طريقة الاستلام:* ${deliveryMethod === 'delivery' ? 'توصيل للمنزل 🛵' : 'استلام من الصيدلية 🏥'}`);
+      lines.push(`*الاسم:* ${name}`);
+      lines.push(`*رقم الهاتف:* ${phone}`);
+      if (deliveryMethod === 'delivery') {
+        lines.push(`*العنوان بالتفصيل:* ${address}`);
+      }
+      lines.push(`*طريقة الدفع:* ${paymentMethod}`);
+      if (notes) {
+        lines.push(`*ملاحظات:* ${notes}`);
+      }
+      lines.push('------------------------');
+      lines.push('_يرجى تأكيد التوافر والسعر الإجمالي_');
+
+      return lines.join('\n');
+    }
+
+    // Validate & Open WhatsApp
+    function sendOrderToWhatsApp() {
+      // Auto-add typed item if user forgot to click "+ إضافة"
+      const pendingItem = document.getElementById('itemNameInput').value.trim();
+      if (pendingItem) {
+        addItem();
+      }
+
+      if (orderItems.length === 0) {
+        showToast('⚠️ أضف صنفاً واحداً على الأقل قبل إرسال الطلب');
+        document.getElementById('itemNameInput').focus();
+        return;
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
+
+      if (!name) {
+        showToast('⚠️ من فضلك اكتب الاسم الكريم');
+        document.getElementById('customerName').focus();
+        return;
+      }
+      if (!phone) {
+        showToast('⚠️ من فضلك اكتب رقم الهاتف للتواصل');
+        document.getElementById('customerPhone').focus();
+        return;
+      }
+      if (deliveryMethod === 'delivery' && !address) {
+        showToast('⚠️ من فضلك اكتب العنوان بالتفصيل للتوصيل');
+        document.getElementById('customerAddress').focus();
+        return;
+      }
+
+      const message = buildOrderMessage();
+      const waUrl = `https://wa.me/${PHARMACY_PHONE_INTL}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // Copy Order Text
+    function copyOrderText() {
+      if (orderItems.length === 0) {
+        showToast('⚠️ القائمة فارغة حالياً');
+        return;
+      }
+      const message = buildOrderMessage();
+      navigator.clipboard.writeText(message).then(() => {
+        const label = document.getElementById('copyBtnLabel');
+        label.textContent = 'تم النسخ بنجاح ✓';
+        setTimeout(() => { label.textContent = 'نسخ نص الطلب'; }, 2000);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // ==========================================
+    // PWA Dynamic Manifest & Icon Generator
+    // ==========================================
+    (function setupPWA() {
+      const svgIcon = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <rect width="512" height="512" rx="110" fill="#003B95"/>
+          <circle cx="256" cy="240" r="195" fill="#ffffff"/>
+          <path d="M95 240 A161 161 0 0 1 417 240" fill="none" stroke="#0284C7" stroke-width="16" stroke-linecap="round"/>
+          <path d="M190 230 C150 170, 165 100, 205 75 C225 130, 220 185, 200 230 Z" fill="#16A34A"/>
+          <path d="M235 230 C225 150, 265 90, 305 75 C305 140, 280 190, 250 230 Z" fill="#22C55E"/>
+          <path d="M315 225 L385 110 C395 92, 420 105, 408 125 L345 230 Z" fill="#003B95"/>
+          <path d="M125 230 H387 C387 325, 327 370, 256 370 C185 370, 125 325, 125 230 Z" fill="#003B95"/>
+          <rect x="66" y="388" width="380" height="54" rx="14" fill="#16A34A"/>
+          <text x="256" y="423" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="28" fill="#ffffff">ISLAM BADIR PHARMACY</text>
+        </svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+
+      // Apple Touch Icon & Favicon
+      const linkIcon = document.createElement('link');
+      linkIcon.rel = 'icon';
+      linkIcon.href = iconUrl;
+      document.head.appendChild(linkIcon);
+
+      const appleIcon = document.createElement('link');
+      appleIcon.rel = 'apple-touch-icon';
+      appleIcon.href = iconUrl;
+      document.head.appendChild(appleIcon);
+
+      // Web App Manifest
+      const manifest = {
+        name: 'صيدلية د/ إسلام بدير - شربين',
+        short_name: 'صيدلية د. إسلام بدير',
+        description: 'اطلب أدويتك ومستلزماتك الطبية أونلاين - خدمة ٢٤ ساعة طوال الأسبوع في شربين وجميع قراها',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#F8FAFC',
+        theme_color: '#003B95',
+        dir: 'rtl',
+        lang: 'ar',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = manifestUrl;
+      document.head.appendChild(manifestLink);
+
+      // Handle Android Install Prompt
+      window._deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        window._deferredPrompt = e;
+        if (!sessionStorage.getItem('pwaDismissed')) {
+          document.getElementById('pwaInstallBanner').classList.remove('hidden');
+        }
+      });
+
+      // Handle iOS Safari Hint
+      const isIos = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+      if (isIos && !isStandalone && !sessionStorage.getItem('pwaDismissed')) {
+        document.getElementById('pwaSubText').textContent = 'اضغط زر المشاركة ⬆️ ثم "إضافة إلى الشاشة الرئيسية"';
+        document.getElementById('pwaInstallBtn').classList.add('hidden');
+        document.getElementById('pwaInstallBanner').classList.remove('hidden');
+      }
+    })();
+
+    function triggerInstall() {
+      if (window._deferredPrompt) {
+        window._deferredPrompt.prompt();
+        window._deferredPrompt.userChoice.then(() => {
+          window._deferredPrompt = null;
+          document.getElementById('pwaInstallBanner').classList.add('hidden');
+        });
+      }
+    }
+
+    function dismissInstallBanner() {
+      sessionStorage.setItem('pwaDismissed', '1');
+      document.getElementById('pwaInstallBanner').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
