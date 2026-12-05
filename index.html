@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#003B95" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="صيدلية د. إسلام بدير" />
+  <title>صيدلية د/ إسلام بدير | شربين - خدمة 24 ساعة</title>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#002868',
+              primary: '#003B95',
+              sky: '#0284C7',
+              lightSky: '#E0F2FE',
+              green: '#16A34A',
+              lightGreen: '#DCFCE7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-header {
+      background: linear-gradient(135deg, #002868 0%, #003B95 55%, #0284C7 100%);
+    }
+    .pulse-dot {
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    @keyframes highlightPop {
+      0% { transform: scale(0.97); background-color: #DCFCE7; }
+      100% { transform: scale(1); background-color: #FFFFFF; }
+    }
+    .item-added-anim {
+      animation: highlightPop 0.45s ease-out;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+  <!-- PWA Install Banner (Smart Prompt) -->
+  <div id="pwaInstallBanner" class="hidden fixed bottom-3 inset-x-3 z-50 max-w-md mx-auto bg-slate-900/95 text-white p-3.5 rounded-2xl shadow-2xl border border-slate-700 backdrop-blur-md">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
+          <!-- Mini SVG Logo -->
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#0284C7" stroke-width="5"/>
+            <path d="M44 54 C36 38, 42 22, 52 16 C56 30, 54 44, 48 54 Z" fill="#16A34A"/>
+            <path d="M56 54 C54 34, 64 20, 74 16 C74 32, 68 44, 60 54 Z" fill="#22C55E"/>
+            <path d="M74 52 L92 24 C95 20, 101 23, 98 28 L82 54 Z" fill="#003B95"/>
+            <path d="M30 54 H90 C90 78, 76 90, 60 90 C44 90, 30 78, 30 54 Z" fill="#003B95"/>
+          </svg>
+        </div>
+        <div>
+          <p class="font-bold text-sm leading-tight">ثبّت تطبيق صيدلية د/ إسلام بدير</p>
+          <p id="pwaSubText" class="text-xs text-slate-300 mt-0.5">للطلب السريع بضغطة واحدة من شاشتك</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="pwaInstallBtn" onclick="triggerInstall()" class="bg-brand-green hover:bg-green-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+          تثبيت
+        </button>
+        <button onclick="dismissInstallBanner()" class="text-slate-400 hover:text-white p-1.5 text-lg leading-none" aria-label="إغلاق">
+          &times;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="max-w-lg mx-auto">
+
+    <!-- Top Modern Header -->
+    <header class="glass-header text-white rounded-b-[2rem] shadow-xl px-5 pt-6 pb-7 relative overflow-hidden">
+      <!-- Subtle Decorative Circles -->
+      <div class="absolute -top-12 -left-12 w-40 h-40 bg-white/5 rounded-full pointer-events-none"></div>
+      <div class="absolute -bottom-16 -right-10 w-48 h-48 bg-sky-400/10 rounded-full pointer-events-none"></div>
+
+      <div class="relative z-10 flex items-center justify-between gap-3">
+        <!-- Logo & Pharmacy Identity -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-20 h-20 rounded-2xl bg-white p-1.5 shadow-lg border-2 border-sky-200/80 shrink-0 flex items-center justify-center">
+            <!-- Custom High-Res Vector SVG Matching Pharmacy Logo -->
+            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="92" r="78" fill="#ffffff"/>
+              <path d="M36 92 A64 64 0 0 1 164 92" fill="none" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/>
+              <path d="M162 104 A64 64 0 0 1 38 104" fill="none" stroke="#0284C7" stroke-width="5" stroke-linecap="round"/>
+              <!-- Green Leaves -->
+              <path d="M74 88 C58 64, 64 36, 80 26 C88 48, 86 70, 78 88 Z" fill="#16A34A"/>
+              <path d="M92 88 C88 56, 104 32, 120 26 C120 52, 110 72, 98 88 Z" fill="#22C55E"/>
+              <!-- Pestle -->
+              <path d="M124 86 L152 40 C156 33, 166 38, 161 46 L136 88 Z" fill="#003B95"/>
+              <circle cx="158" cy="40" r="8" fill="#003B95"/>
+              <!-- Mortar Bowl -->
+              <path d="M48 88 H152 C152 126, 128 144, 100 144 C72 144, 48 126, 48 88 Z" fill="#003B95"/>
+              <path d="M126 96 H140 C138 114, 128 126, 114 132 C122 122, 126 110, 126 96 Z" fill="#ffffff" opacity="0.9"/>
+              <!-- Text Banner -->
+              <rect x="14" y="144" width="172" height="24" rx="5" fill="#ffffff"/>
+              <text x="100" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="18.5" fill="#003B95" letter-spacing="0.3">ISLAM Ali BADIR</text>
+              <rect x="20" y="169" width="160" height="19" rx="6" fill="#16A34A"/>
+              <text x="100" y="182.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="11.5" fill="#ffffff" letter-spacing="4.5">PHARMACY</text>
+            </svg>
+          </div>
+
+          <div>
+            <h1 class="text-xl sm:text-2xl font-black tracking-tight leading-snug">صيدلية د/ إسلام بدير</h1>
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full mt-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
+              <span class="text-xs font-bold text-emerald-100">متاحين لخدمتكم ٢٤ ساعة طوال الأسبوع</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location & Quick Action Buttons -->
+      <div class="relative z-10 mt-4 pt-3.5 border-t border-white/15 flex flex-col gap-2.5">
+        <a href="https://maps.app.goo.gl/gbkVy2sDsATi4ujC6" target="_blank" rel="noopener"
+           class="flex items-center justify-between bg-white/10 hover:bg-white/15 transition rounded-xl px-3.5 py-2 text-xs">
+          <span class="flex items-center gap-2 font-semibold text-sky-100">
+            <svg class="w-4 h-4 text-amber-300 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            <span>شربين - شارع الثانوية بنات - بجوار مقلة هجرس</span>
+          </span>
+          <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-lg font-bold shrink-0">الخريطة</span>
+        </a>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="tel:01006033627"
+             class="flex items-center justify-center gap-2 bg-white text-brand-primary hover:bg-sky-50 font-extrabold text-sm py-2.5 px-3 rounded-xl shadow-sm transition">
+            <svg class="w-4 h-4 text-brand-sky" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+            <span dir="ltr">01006033627</span>
+          </a>
+
+          <a href="https://wa.me/message/6J622G4KYHAGD1" target="_blank" rel="noopener"
+             class="flex items-center justify-center gap-2 bg-brand-green hover:bg-green-600 text-white font-extrabold text-sm py-2.5 px-3 rounded-xl shadow-sm transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>واتساب الصيدلية</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pharmacy Services Highlights -->
+    <section class="px-4 mt-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-sm text-center">
+          <div class="w-8 h-8 mx-auto rounded-xl bg-sky-50 text-brand-sky flex items-center justify-center mb-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <p class="font-extrabold text-xs text-slate-800">توصيل سريع</p>
+          <p class="text-[11px] text-slate-500 leading-tight mt-0.5">شربين وجميع قراها</p>
+        </div>
+
+        <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-sm text-center">
+          <div class="w-8 h-8 mx-auto rounded-xl bg-emerald-50 text-brand-green flex items-center justify-center mb-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <p class="font-extrabold text-xs text-slate-800">توفير النواقص</p>
+          <p class="text-[11px] text-slate-500 leading-tight mt-0.5">وتجهيز الروشتات</p>
+        </div>
+
+        <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-sm text-center">
+          <div class="w-8 h-8 mx-auto rounded-xl bg-indigo-50 text-brand-primary flex items-center justify-center mb-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </div>
+          <p class="font-extrabold text-xs text-slate-800">قياسات طبية</p>
+          <p class="text-[11px] text-slate-500 leading-tight mt-0.5">سكر وضغط و InBody</p>
+        </div>
+
+        <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-sm text-center">
+          <div class="w-8 h-8 mx-auto rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <p class="font-extrabold text-xs text-slate-800">فريق صيدلي</p>
+          <p class="text-[11px] text-slate-500 leading-tight mt-0.5">استشارات وعلاج شهري</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Form Area -->
+    <main class="px-4 mt-4 space-y-4">
+
+      <!-- Card 1: Add Medicine / Item (Pharmacy Rx Icon) -->
+      <section class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-primary to-brand-sky text-white flex items-center justify-center shadow-sm shrink-0">
+            <span class="font-black text-base tracking-tighter">Rx</span>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">اطلب دواءك أو مستلزماتك</h2>
+            <p class="text-xs text-slate-500">اختر القسم واكتب اسم الصنف بالعربي أو الإنجليزي</p>
+          </div>
+        </div>
+
+        <!-- Clean 3x2 Grid for Categories -->
+        <div class="grid grid-cols-3 gap-2 mb-4" id="categoryGrid">
+          <button type="button" onclick="selectCategory(this, 'أدوية وعلاجات')"
+                  class="cat-btn active flex flex-col items-center justify-center gap-1 p-2.5 rounded-2xl border-2 border-brand-primary bg-sky-50/70 text-brand-primary font-bold text-xs transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+            </svg>
+            <span>أدوية وعلاجات</span>
+          </button>
+
+          <button type="button" onclick="selectCategory(this, 'تجهيز روشتة')"
+                  class="cat-btn flex flex-col items-center justify-center gap-1 p-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 text-slate-600 hover:border-brand-sky font-bold text-xs transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span>تجهيز روشتة</span>
+          </button>
+
+          <button type="button" onclick="selectCategory(this, 'علاج شهري')"
+                  class="cat-btn flex flex-col items-center justify-center gap-1 p-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 text-slate-600 hover:border-brand-sky font-bold text-xs transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <span>علاج شهري</span>
+          </button>
+
+          <button type="button" onclick="selectCategory(this, 'مستلزمات طبية')"
+                  class="cat-btn flex flex-col items-center justify-center gap-1 p-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 text-slate-600 hover:border-brand-sky font-bold text-xs transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span>مستلزمات طبية</span>
+          </button>
+
+          <button type="button" onclick="selectCategory(this, 'عناية وتجميل')"
+                  class="cat-btn flex flex-col items-center justify-center gap-1 p-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 text-slate-600 hover:border-brand-sky font-bold text-xs transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+            </svg>
+            <span>عناية وتجميل</span>
+          </button>
+
+          <button type="button" onclick="selectCategory(this, 'أطفال وحليب')"
+                  class="cat-btn flex flex-col items-center justify-center gap-1 p-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 text-slate-600 hover:border-brand-sky font-bold text-xs transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>أطفال وحليب</span>
+          </button>
+        </div>
+
+        <!-- Item Input -->
+        <div class="space-y-3">
+          <div>
+            <input type="text" id="itemNameInput"
+                   placeholder="اكتب اسم الصنف أو وصف الروشتة هنا..."
+                   onkeydown="if(event.key==='Enter'){event.preventDefault(); addItem();}"
+                   class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-brand-primary focus:bg-white focus:outline-none text-sm sm:text-base font-bold text-slate-800 placeholder:text-slate-400 transition" />
+          </div>
+
+          <!-- Unit & Quantity Row -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">النوع / العبوة</label>
+              <select id="itemUnitInput"
+                      class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-primary focus:outline-none text-sm font-bold text-slate-700">
+                <option value="علبة كاملة">علبة كاملة</option>
+                <option value="شريط">شريط</option>
+                <option value="زجاجة / شراب">زجاجة / شراب</option>
+                <option value="أمبول / حقنة">أمبول / حقنة</option>
+                <option value="كريم / مرهم">كريم / مرهم</option>
+                <option value="قطعة / مستلزم">قطعة / مستلزم</option>
+                <option value="حسب الروشتة">حسب الروشتة</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">الكمية</label>
+              <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5">
+                <button type="button" onclick="changeQty(1)"
+                        class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-brand-primary font-black text-lg flex items-center justify-center hover:bg-sky-50 active:scale-95 transition">
+                  +
+                </button>
+                <span id="qtyDisplay" class="font-black text-base text-slate-800">1</span>
+                <button type="button" onclick="changeQty(-1)"
+                        class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-600 font-black text-lg flex items-center justify-center hover:bg-slate-100 active:scale-95 transition">
+                  -
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="addItem()"
